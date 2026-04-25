@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear un usuario - Rosa Karina Rosas Burgueño</title>
+
+  <!-- Aquí pongo los estilos de mi página -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .tarjeta {
+      background-color: #fbeaf0;
+      border: 1px solid #f4c0d1;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #72243e;
+      margin-bottom: 0.25rem;
+    }
+
+    p.subtitulo {
+      font-size: 13px;
+      color: #993556;
+      margin-bottom: 1.75rem;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #72243e;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #f4c0d1;
+      border-radius: 8px;
+      background-color: #fff6f9;
+      color: #4b1528;
+      outline: none;
+      margin-bottom: 1.25rem;
+    }
+
+    input:focus {
+      border-color: #d4537e;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+      font-weight: bold;
+      background-color: #f4c0d1;
+      color: #4b1528;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ed93b1;
+    }
+
+    .resultado {
+      margin-top: 1.5rem;
+      background-color: #fff0f5;
+      border: 1px solid #f4c0d1;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: none;
+    }
+
+    .resultado p.etiqueta {
+      font-size: 12px;
+      color: #993556;
+      margin-bottom: 4px;
+    }
+
+    .resultado p.valor {
+      font-size: 17px;
+      font-weight: bold;
+      color: #72243e;
+      margin-bottom: 0.6rem;
+    }
+
+    .resultado p.valor:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Aquí está mi formulario principal -->
+  <div class="tarjeta">
+    <h1>Generador de usuario</h1>
+    <p class="subtitulo">Ingresa tu nombre y apellido</p>
+
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" placeholder="Ej: Juan" />
+
+    <label for="apellido">Apellido</label>
+    <input type="text" id="apellido" placeholder="Ej: Lopez" />
+
+    <button onclick="generar()">Generar</button>
+
+    <!-- Aquí muestro el resultado -->
+    <div class="resultado" id="resultado">
+      <p class="etiqueta">Resultado</p>
+      <p class="valor" id="texto-usuario"></p>
+      <p class="valor" id="texto-iniciales"></p>
+    </div>
+  </div>
+
+  <!-- Aquí va mi lógica en JavaScript -->
+  <script>
+    function generar() {
+      const nombre   = document.getElementById("nombre").value.trim();
+      const apellido = document.getElementById("apellido").value.trim();
+
+      if (nombre === "" || apellido === "") {
+        alert("Por favor ingresa tanto el nombre como el apellido.");
+        return;
+      }
+
+      // Uno los dos textos y los convierto a minúsculas
+      const usuario = (nombre + apellido).toLowerCase();
+
+      // Tomo la primera letra de cada uno y la pongo en mayúscula
+      const iniciales = nombre[0].toUpperCase() + apellido[0].toUpperCase();
+
+      document.getElementById("texto-usuario").textContent =
+        "Nombre de usuario: " + usuario;
+
+      document.getElementById("texto-iniciales").textContent =
+        "Iniciales (en mayúsculas): " + iniciales;
+
+      document.getElementById("resultado").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
